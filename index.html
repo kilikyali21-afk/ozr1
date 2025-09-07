@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fatma Hanımmm ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffe6e6;
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .heart {
+      width: 100px;
+      height: 90px;
+      background: red;
+      position: relative;
+      transform: scale(1);
+      cursor: pointer;
+      transition: transform 0.3s;
+      z-index: 10; /* mobilde tıklanabilmesi için */
+    }
+
+    .heart:before,
+    .heart:after {
+      content: "";
+      width: 100px;
+      height: 90px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart:before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart:after {
+      left: 50px;
+      top: 0;
+    }
+
+    .message {
+      position: absolute;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 22px;
+      color: #d6336c;
+      opacity: 0;
+      transition: opacity 1s;
+      padding: 0 15px;
+      line-height: 1.4;
+      z-index: 5;
+      word-wrap: break-word;
+      max-width: 90%;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    /* Kalplerin yağması */
+    .falling-heart {
+      position: absolute;
+      top: -20px;
+      font-size: 20px;
+      color: red;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    /* RESPONSIVE TASARIM */
+    @media (max-width: 768px) {
+      .heart {
+        width: 70px;
+        height: 63px;
+      }
+      .heart:before,
+      .heart:after {
+        width: 70px;
+        height: 63px;
+      }
+      .heart:before {
+        top: -35px;
+      }
+      .heart:after {
+        left: 35px;
+      }
+      .message {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .heart {
+        width: 55px;
+        height: 50px;
+      }
+      .heart:before,
+      .heart:after {
+        width: 55px;
+        height: 50px;
+      }
+      .heart:before {
+        top: -28px;
+      }
+      .heart:after {
+        left: 28px;
+      }
+      .message {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart" id="heart"></div>
+  <div class="message" id="message">
+    Seni beklettiysem ya da sinirlendirdiysem özür dilerim aşkım💕<br>
+    Sen benim en değerlimsin, seni çok seviyorummm 💖
+  </div>
+
+  <script>
+    const heart = document.getElementById("heart");
+    const message = document.getElementById("message");
+    let heartsStarted = false;
+
+    heart.addEventListener("click", () => {
+      heart.style.transform = "scale(0)";
+      setTimeout(() => {
+        message.classList.add("show");
+      }, 500);
+
+      if (!heartsStarted) {
+        heartsStarted = true;
+        setInterval(createFallingHeart, 300);
+      }
+    });
+
+    function createFallingHeart() {
+      const falling = document.createElement("div");
+      falling.classList.add("falling-heart");
+      falling.innerHTML = "❤️";
+      falling.style.left = Math.random() * window.innerWidth + "px";
+      falling.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(falling);
+
+      setTimeout(() => {
+        falling.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
